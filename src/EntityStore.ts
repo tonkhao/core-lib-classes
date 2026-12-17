@@ -1,3 +1,5 @@
+import type { EntityApi } from './EntityApi'
+
 export type EntityId = string | undefined
 export type Entity = {
     id: EntityId,
@@ -5,19 +7,33 @@ export type Entity = {
 }
 
 export abstract class EntityStore {
+    /** Контракт доступа к бэкенду — приходит снаружи (DI). */
+    protected readonly api: EntityApi
 
-    protected entities: Entity[] | undefined = [
-        { id: '1', title: 'Тестовая сущность 1' },
-        { id: '2', title: 'Тестовая сущность 2' },
-        { id: '3', title: 'Тестовая сущность 3' },
-    ]
+    /** Все сущности, пришедшие с бэкенда. */
+    protected entities: Entity[] = []
 
-    getAll() {
+    protected constructor(api: EntityApi) {
+        this.api = api
+    }
+
+    /** Загрузить сущности с бэкенда в стор. */
+    async load(): Promise<void> {
+        const items = await this.api.fetchAll()
+        this.setAll(items)
+    }
+
+    /** Заменить всё содержимое стора. */
+    protected setAll(items: Entity[]): void {
+        this.entities = items
+    }
+
+    getAll(): Entity[] {
         return this.entities
     }
 
-    getById(id: EntityId) {
-        return this.entities?.find((entity) => entity.id === id)
+    getById(id: EntityId): Entity | undefined {
+        return this.entities.find((entity) => entity.id === id)
     }
 
     deleteById(id: EntityId) {
@@ -25,8 +41,9 @@ export abstract class EntityStore {
     }
 
     clear() {
-        this.entities = undefined
+        this.entities = []
     }
 }
+
 
 
