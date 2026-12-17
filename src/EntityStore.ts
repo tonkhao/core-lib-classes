@@ -19,13 +19,7 @@ export abstract class EntityStore {
 
     /** Загрузить сущности с бэкенда в стор. */
     async load(): Promise<void> {
-        const items = await this.api.fetchAll()
-        this.setAll(items)
-    }
-
-    /** Заменить всё содержимое стора. */
-    protected setAll(items: Entity[]): void {
-        this.entities = items
+        this.entities = await this.api.fetchAll()
     }
 
     getAll(): Entity[] {
