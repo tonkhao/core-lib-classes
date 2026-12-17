@@ -1,4 +1,4 @@
-import type { EntityApi } from './EntityApi'
+import type { AbstractEntityApi } from './AbstractEntityApi'
 
 export type EntityId = string | undefined
 export type Entity = {
@@ -6,18 +6,14 @@ export type Entity = {
     [key: string]: any
 }
 
-export abstract class EntityStore {
-    /** Контракт доступа к бэкенду — приходит снаружи (DI). */
-    protected readonly api: EntityApi
-
-    /** Все сущности, пришедшие с бэкенда. */
+export abstract class AbstractEntityStore {
+    protected readonly api: AbstractEntityApi
     protected entities: Entity[] = []
 
-    protected constructor(api: EntityApi) {
+    protected constructor(api: AbstractEntityApi) {
         this.api = api
     }
 
-    /** Загрузить сущности с бэкенда в стор. */
     async load(): Promise<void> {
         this.entities = await this.api.fetchAll()
     }
