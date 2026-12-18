@@ -9,17 +9,29 @@ export type Entity = {
 export abstract class AbstractEntityStore {
     protected readonly api: AbstractEntityApi
     protected entities: Entity[] = []
+    isLoading: boolean = false
+    error: string | null = null
 
     protected constructor(api: AbstractEntityApi) {
         this.api = api
     }
 
     async load() {
-        this.entities = await this.api.fetchAll()
+        this.isLoading = true
+        this.error = null
+        try {
+            this.entities = await this.api.fetchAll()
+            this.isLoading = false
+        } catch (e) {
+            this.error = e instanceof Error ? e.message : String(e)
+        } finally {
+            this.isLoading = false
+        }
+        
     }
 
     getAll() {
-        return this.api.fetchAll()
+        return this.entities
     }
 
     getById(id: EntityId) {
