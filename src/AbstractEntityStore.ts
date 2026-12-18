@@ -8,12 +8,24 @@ export type Entity = {
 
 export abstract class AbstractEntityStore {
     protected readonly api: AbstractEntityApi
-    protected entities: Entity[] = []
+    // Внутреннее хранилище сущностей; наружу — только через аксессоры ниже.
+    private _entities: Entity[] = []
+
     isLoading: boolean = false
     error: string | null = null
 
     protected constructor(api: AbstractEntityApi) {
         this.api = api
+    }
+
+    // Публичное чтение списка (только на чтение).
+    get entities(): readonly Entity[] {
+        return this._entities
+    }
+
+    // Запись списка — доступна внутри класса и наследникам.
+    protected set entities(value: Entity[]) {
+        this._entities = value
     }
 
     async load() {
