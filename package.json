@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/tonkhao/core-lib-classes/issues"
   },
-  "homepage": "https://github.com/tonkhao/core-lib-classes#readme"
+  "homepage": "https://github.com/tonkhao/core-lib-classes#readme",
+  "dependencies": {
+    "axios": "^1.22.0"
+  }
 }
