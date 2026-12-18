@@ -14,15 +14,15 @@ export abstract class AbstractEntityStore {
         this.api = api
     }
 
-    async load(): Promise<void> {
+    async load() {
         this.entities = await this.api.fetchAll()
     }
 
-    getAll(): Entity[] {
-        return this.entities
+    getAll() {
+        return this.api.fetchAll()
     }
 
-    getById(id: EntityId): Entity | undefined {
+    getById(id: EntityId) {
         return this.entities.find((entity) => entity.id === id)
     }
 
