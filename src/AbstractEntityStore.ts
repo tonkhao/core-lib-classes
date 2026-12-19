@@ -44,6 +44,21 @@ export abstract class AbstractEntityStore {
         
     }
 
+    async add(entity: Entity) {
+        this.isLoading = true
+        try {
+            const res = await this.api.add(entity)
+            // Перечитываем стор, чтобы получить актуальные данные сервера.
+            await this.load()
+            this.isLoading = false
+            return Promise.resolve()
+        } catch (error) {
+            console.log(error)
+        } finally {
+            this.isLoading = false
+        }
+    }
+
     getById(id: EntityId) {
         return this.entities.find((entity) => entity.id === id)
     }

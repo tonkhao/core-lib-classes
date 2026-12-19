@@ -21,4 +21,14 @@ export abstract class AbstractEntityApi {
             return []
         }
     }
+
+     public async add(entity: Entity): Promise<Entity[]> {
+        try {
+            const response = await this.apiConnector.put<Entity[]>(this.endpoint)
+            return response.data
+        } catch (error) {
+            console.error('Не удалось добавить сущность:', error)
+            return []
+        }
+    }
 }
