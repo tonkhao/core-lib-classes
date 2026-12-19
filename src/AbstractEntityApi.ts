@@ -13,22 +13,12 @@ export abstract class AbstractEntityApi {
     }
 
     public async fetchAll(): Promise<Entity[]> {
-        try {
-            const response = await this.apiConnector.get<Entity[]>(this.endpoint)
-            return response.data
-        } catch (error) {
-            console.error('Не удалось получить список сущностей:', error)
-            return []
-        }
+        const response = await this.apiConnector.get<Entity[]>(this.endpoint)
+        return response.data
     }
 
-     public async add(entity: Entity): Promise<Entity[]> {
-        try {
-            const response = await this.apiConnector.put<Entity[]>(this.endpoint)
-            return response.data
-        } catch (error) {
-            console.error('Не удалось добавить сущность:', error)
-            return []
-        }
+    public async add(entity: Entity): Promise<Entity> {
+        const response = await this.apiConnector.post<Entity>(this.endpoint, entity)
+        return response.data
     }
 }
