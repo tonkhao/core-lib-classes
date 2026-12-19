@@ -10,6 +10,7 @@ export abstract class AbstractEntityStore {
     protected readonly api: AbstractEntityApi
     // Внутреннее хранилище сущностей; наружу — только через аксессоры ниже.
     private _entities: Entity[] = []
+    private _initialEntities: Entity[] = []
 
     isLoading: boolean = false
     error: string | null = null
@@ -32,18 +33,15 @@ export abstract class AbstractEntityStore {
         this.isLoading = true
         this.error = null
         try {
-            this.entities = await this.api.fetchAll()
-            this.isLoading = false
+            this._initialEntities = await this.api.fetchAll()
+            // Копируем снапшот, чтобы мутации текущего состояния не портили первоначальное.
+            this._entities = [...this._initialEntities]
         } catch (e) {
             this.error = e instanceof Error ? e.message : String(e)
         } finally {
             this.isLoading = false
         }
         
-    }
-
-    getAll() {
-        return this.entities
     }
 
     getById(id: EntityId) {
@@ -54,8 +52,9 @@ export abstract class AbstractEntityStore {
         console.log(`remove ${id}`)
     }
 
-    clear() {
-        this.entities = []
+    reset() {
+        // Копируем снапшот, чтобы последующие мутации не затирали первоначальное состояние.
+        this._entities = [...this._initialEntities]
     }
 }
 
